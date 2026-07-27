@@ -269,13 +269,29 @@
   text-transform: uppercase;
 }
 
+.selectField::after {
+  content: "";
+  position: absolute;
+  right: 17px;
+  bottom: 16px;
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid #5d5d58;
+  border-bottom: 2px solid #5d5d58;
+  pointer-events: none;
+  transform: rotate(45deg);
+  transition: border-color 180ms ease;
+}
+
 .selectField select {
   width: 100%;
-  padding: 0 24px 0 0;
+  padding: 0 32px 0 0;
   border: 0;
   outline: 0;
   color: var(--ink);
   background: transparent;
+  appearance: none;
+  -webkit-appearance: none;
   font-size: 13px;
   font-weight: 700;
   cursor: pointer;
@@ -286,13 +302,28 @@
   box-shadow: 0 0 0 3px rgba(105, 70, 232, 0.1);
 }
 
+.selectField:focus-within::after {
+  border-color: var(--violet);
+}
+
 .reset {
+  display: grid;
+  place-items: center;
+  padding: 0;
   border: 1px solid #dfdfda;
   border-radius: 14px;
   background: #fafaf8;
-  font-size: 24px;
   cursor: pointer;
   transition: transform 180ms ease;
+}
+
+.refreshIcon {
+  width: 21px;
+  height: 21px;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.1;
 }
 
 .reset:hover {
@@ -485,9 +516,10 @@
   transition: background-color 180ms ease;
 }
 
-.detailsButton span:last-child {
-  font-size: 28px;
-  line-height: 1;
+.detailsIcon {
+  width: 23px;
+  height: 23px;
+  fill: currentColor;
 }
 
 .detailsButton:hover {
@@ -947,8 +979,9 @@
     border-radius: 0;
   }
 
-  .detailsButton span:last-child {
-    font-size: 21px;
+  .detailsIcon {
+    width: 20px;
+    height: 20px;
   }
 
   .emptyState {

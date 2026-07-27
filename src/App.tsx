@@ -310,7 +310,15 @@ export default function App() {
             title="Обновить расписание"
             disabled={isLoading || isRefreshing}
           >
-            ↻
+            <svg
+              className={styles.refreshIcon}
+              viewBox="0 0 24 24"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path d="M20 11a8 8 0 1 0 2 5.4" />
+              <path d="M20 4v7h-7" />
+            </svg>
           </button>
         </div>
 
@@ -387,7 +395,13 @@ export default function App() {
                   aria-label={`Подробнее о тренировке в ${training.time}`}
                 >
                   <span>Подробнее</span>
-                  <span aria-hidden="true">↗</span>
+                  <svg
+                    className={styles.detailsIcon}
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path d="M7.2 5.5h10.05c.7 0 1.25.56 1.25 1.25V16.8a1.25 1.25 0 1 1-2.5 0v-7.03l-8.92 8.91a1.25 1.25 0 1 1-1.77-1.77l8.91-8.91H7.2a1.25 1.25 0 1 1 0-2.5Z" />
+                  </svg>
                 </button>
               </article>
             ))}
