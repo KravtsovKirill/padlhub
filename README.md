@@ -49,8 +49,6 @@ app/
   page.tsx           данные, фильтрация и интерактивность расписания
   page.module.css    стили страницы и адаптивные состояния
   globals.css        глобальные переменные и базовые стили
-build/
-  sites-vite-plugin.ts
 public/
   og.png             изображение для превью ссылки
 tests/
