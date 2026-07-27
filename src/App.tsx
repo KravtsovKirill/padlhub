@@ -1,259 +1,16 @@
-"use client";
-
-import { useMemo, useState } from "react";
-import styles from "./page.module.css";
-
-type Training = {
-  id: number;
-  date: string;
-  time: string;
-  duration: string;
-  club: string;
-  address: string;
-  city: "Москва" | "Санкт-Петербург";
-  coach: string;
-  initials: string;
-  level: "С нуля" | "Начальный";
-  spots: number;
-  court: string;
-};
-
-const days = [
-  { id: "2026-07-27", weekday: "ПН", month: "ИЮЛ", day: "27", count: 2 },
-  { id: "2026-07-28", weekday: "ВТ", month: "ИЮЛ", day: "28", count: 3 },
-  { id: "2026-07-29", weekday: "СР", month: "ИЮЛ", day: "29", count: 2 },
-  { id: "2026-07-30", weekday: "ЧТ", month: "ИЮЛ", day: "30", count: 3 },
-  { id: "2026-07-31", weekday: "ПТ", month: "ИЮЛ", day: "31", count: 2 },
-  { id: "2026-08-01", weekday: "СБ", month: "АВГ", day: "01", count: 3 },
-  { id: "2026-08-02", weekday: "ВС", month: "АВГ", day: "02", count: 1 },
-];
-
-const trainings: Training[] = [
-  {
-    id: 1,
-    date: "2026-07-27",
-    time: "10:00",
-    duration: "90 мин",
-    club: "Padel Point Сколково",
-    address: "Большой бульвар, 42с1",
-    city: "Москва",
-    coach: "Антон Селезнёв",
-    initials: "АС",
-    level: "С нуля",
-    spots: 3,
-    court: "Корт №3",
-  },
-  {
-    id: 2,
-    date: "2026-07-27",
-    time: "19:30",
-    duration: "90 мин",
-    club: "Лужники Padel",
-    address: "Лужнецкая наб., 24с9",
-    city: "Москва",
-    coach: "Мария Волкова",
-    initials: "МВ",
-    level: "С нуля",
-    spots: 1,
-    court: "Корт №6",
-  },
-  {
-    id: 3,
-    date: "2026-07-28",
-    time: "09:00",
-    duration: "90 мин",
-    club: "Лужники Padel",
-    address: "Лужнецкая наб., 24с9",
-    city: "Москва",
-    coach: "Мария Волкова",
-    initials: "МВ",
-    level: "Начальный",
-    spots: 4,
-    court: "Корт №2",
-  },
-  {
-    id: 4,
-    date: "2026-07-28",
-    time: "17:00",
-    duration: "90 мин",
-    club: "Padel Point Сколково",
-    address: "Большой бульвар, 42с1",
-    city: "Москва",
-    coach: "Антон Селезнёв",
-    initials: "АС",
-    level: "С нуля",
-    spots: 2,
-    court: "Корт №1",
-  },
-  {
-    id: 5,
-    date: "2026-07-28",
-    time: "20:30",
-    duration: "90 мин",
-    club: "PadelHub Ленинградка",
-    address: "Ленинградское ш., 45",
-    city: "Москва",
-    coach: "Даниил Котов",
-    initials: "ДК",
-    level: "С нуля",
-    spots: 1,
-    court: "Корт №4",
-  },
-  {
-    id: 6,
-    date: "2026-07-29",
-    time: "12:00",
-    duration: "90 мин",
-    club: "PadelHub Ленинградка",
-    address: "Ленинградское ш., 45",
-    city: "Москва",
-    coach: "Даниил Котов",
-    initials: "ДК",
-    level: "С нуля",
-    spots: 3,
-    court: "Корт №5",
-  },
-  {
-    id: 7,
-    date: "2026-07-29",
-    time: "19:00",
-    duration: "90 мин",
-    club: "Padel Point Сколково",
-    address: "Большой бульвар, 42с1",
-    city: "Москва",
-    coach: "Антон Селезнёв",
-    initials: "АС",
-    level: "Начальный",
-    spots: 2,
-    court: "Корт №2",
-  },
-  {
-    id: 8,
-    date: "2026-07-30",
-    time: "11:00",
-    duration: "90 мин",
-    club: "Лужники Padel",
-    address: "Лужнецкая наб., 24с9",
-    city: "Москва",
-    coach: "Мария Волкова",
-    initials: "МВ",
-    level: "С нуля",
-    spots: 4,
-    court: "Корт №3",
-  },
-  {
-    id: 9,
-    date: "2026-07-30",
-    time: "18:30",
-    duration: "90 мин",
-    club: "Padel Point Сколково",
-    address: "Большой бульвар, 42с1",
-    city: "Москва",
-    coach: "Антон Селезнёв",
-    initials: "АС",
-    level: "С нуля",
-    spots: 1,
-    court: "Корт №4",
-  },
-  {
-    id: 10,
-    date: "2026-07-30",
-    time: "20:00",
-    duration: "90 мин",
-    club: "Primorskaya Padel",
-    address: "Приморский пр., 80",
-    city: "Санкт-Петербург",
-    coach: "Елена Орлова",
-    initials: "ЕО",
-    level: "С нуля",
-    spots: 3,
-    court: "Корт №2",
-  },
-  {
-    id: 11,
-    date: "2026-07-31",
-    time: "10:30",
-    duration: "90 мин",
-    club: "Primorskaya Padel",
-    address: "Приморский пр., 80",
-    city: "Санкт-Петербург",
-    coach: "Елена Орлова",
-    initials: "ЕО",
-    level: "Начальный",
-    spots: 2,
-    court: "Корт №1",
-  },
-  {
-    id: 12,
-    date: "2026-07-31",
-    time: "19:30",
-    duration: "90 мин",
-    club: "PadelHub Ленинградка",
-    address: "Ленинградское ш., 45",
-    city: "Москва",
-    coach: "Даниил Котов",
-    initials: "ДК",
-    level: "С нуля",
-    spots: 4,
-    court: "Корт №6",
-  },
-  {
-    id: 13,
-    date: "2026-08-01",
-    time: "09:30",
-    duration: "90 мин",
-    club: "Лужники Padel",
-    address: "Лужнецкая наб., 24с9",
-    city: "Москва",
-    coach: "Мария Волкова",
-    initials: "МВ",
-    level: "С нуля",
-    spots: 3,
-    court: "Корт №1",
-  },
-  {
-    id: 14,
-    date: "2026-08-01",
-    time: "14:00",
-    duration: "90 мин",
-    club: "Padel Point Сколково",
-    address: "Большой бульвар, 42с1",
-    city: "Москва",
-    coach: "Антон Селезнёв",
-    initials: "АС",
-    level: "Начальный",
-    spots: 2,
-    court: "Корт №5",
-  },
-  {
-    id: 15,
-    date: "2026-08-01",
-    time: "18:00",
-    duration: "90 мин",
-    club: "Primorskaya Padel",
-    address: "Приморский пр., 80",
-    city: "Санкт-Петербург",
-    coach: "Елена Орлова",
-    initials: "ЕО",
-    level: "С нуля",
-    spots: 1,
-    court: "Корт №3",
-  },
-  {
-    id: 16,
-    date: "2026-08-02",
-    time: "12:30",
-    duration: "90 мин",
-    club: "PadelHub Ленинградка",
-    address: "Ленинградское ш., 45",
-    city: "Москва",
-    coach: "Даниил Котов",
-    initials: "ДК",
-    level: "С нуля",
-    spots: 3,
-    court: "Корт №2",
-  },
-];
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+} from "react";
+import { fetchTrainings } from "./api/trainings";
+import {
+  createScheduleDays,
+  formatScheduleRange,
+} from "./lib/schedule-dates";
+import type { City, Training } from "./types/training";
+import styles from "./App.module.css";
 
 const formatFullDate = (date: string) =>
   new Intl.DateTimeFormat("ru-RU", {
@@ -262,15 +19,107 @@ const formatFullDate = (date: string) =>
     month: "long",
   }).format(new Date(`${date}T12:00:00`));
 
-export default function Home() {
-  const [selectedDay, setSelectedDay] = useState(days[0].id);
-  const [city, setCity] = useState("Москва");
+const formatSlotCount = (count: number) => {
+  const lastTwoDigits = count % 100;
+  const lastDigit = count % 10;
+
+  if (lastTwoDigits >= 11 && lastTwoDigits <= 14) return `${count} слотов`;
+  if (lastDigit === 1) return `${count} слот`;
+  if (lastDigit >= 2 && lastDigit <= 4) return `${count} слота`;
+  return `${count} слотов`;
+};
+
+const formatTrainingCount = (count: number) => {
+  const lastTwoDigits = count % 100;
+  const lastDigit = count % 10;
+
+  if (lastTwoDigits >= 11 && lastTwoDigits <= 14) {
+    return `${count} тренировок`;
+  }
+  if (lastDigit === 1) return `${count} тренировка`;
+  if (lastDigit >= 2 && lastDigit <= 4) return `${count} тренировки`;
+  return `${count} тренировок`;
+};
+
+export default function App() {
+  const days = useMemo(() => createScheduleDays(7), []);
+  const firstDay = days[0].id;
+  const lastDay = days[days.length - 1].id;
+  const [selectedDay, setSelectedDay] = useState(firstDay);
+  const [city, setCity] = useState<City>("Москва");
   const [club, setClub] = useState("Все клубы");
   const [level, setLevel] = useState("Все уровни");
+  const [trainings, setTrainings] = useState<Training[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
   const [isRefreshing, setIsRefreshing] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const [selectedTraining, setSelectedTraining] = useState<Training | null>(
     null,
   );
+
+  const loadTrainings = useCallback(
+    async (signal?: AbortSignal, showLoader = true) => {
+      if (showLoader) setIsLoading(true);
+      setError(null);
+
+      try {
+        const schedule = await fetchTrainings({
+          from: firstDay,
+          to: lastDay,
+          signal,
+        });
+        setTrainings(schedule);
+      } catch (requestError) {
+        if (
+          requestError instanceof DOMException &&
+          requestError.name === "AbortError"
+        ) {
+          return;
+        }
+
+        setError(
+          requestError instanceof Error
+            ? requestError.message
+            : "Не удалось загрузить расписание",
+        );
+      } finally {
+        if (showLoader) setIsLoading(false);
+      }
+    },
+    [firstDay, lastDay],
+  );
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    fetchTrainings({
+      from: firstDay,
+      to: lastDay,
+      signal: controller.signal,
+    })
+      .then((schedule) => {
+        setTrainings(schedule);
+      })
+      .catch((requestError: unknown) => {
+        if (
+          requestError instanceof DOMException &&
+          requestError.name === "AbortError"
+        ) {
+          return;
+        }
+
+        setError(
+          requestError instanceof Error
+            ? requestError.message
+            : "Не удалось загрузить расписание",
+        );
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setIsLoading(false);
+      });
+
+    return () => controller.abort();
+  }, [firstDay, lastDay]);
 
   const clubs = useMemo(
     () =>
@@ -281,7 +130,7 @@ export default function Home() {
             .map((training) => training.club),
         ),
       ),
-    [city],
+    [city, trainings],
   );
 
   const visibleTrainings = useMemo(
@@ -293,25 +142,43 @@ export default function Home() {
           (club === "Все клубы" || training.club === club) &&
           (level === "Все уровни" || training.level === level),
       ),
-    [selectedDay, city, club, level],
+    [selectedDay, city, club, level, trainings],
   );
+
+  const dayCounts = useMemo(() => {
+    const counts = new Map<string, number>();
+
+    trainings
+      .filter(
+        (training) =>
+          training.city === city &&
+          (club === "Все клубы" || training.club === club) &&
+          (level === "Все уровни" || training.level === level),
+      )
+      .forEach((training) => {
+        counts.set(training.date, (counts.get(training.date) ?? 0) + 1);
+      });
+
+    return counts;
+  }, [city, club, level, trainings]);
 
   const resetFilters = () => {
     setClub("Все клубы");
     setLevel("Все уровни");
   };
 
-  const refreshSchedule = () => {
-    setSelectedDay(days[0].id);
+  const refreshSchedule = async () => {
+    setSelectedDay(firstDay);
     setCity("Москва");
     setClub("Все клубы");
     setLevel("Все уровни");
     setIsRefreshing(true);
+    await loadTrainings(undefined, false);
     window.setTimeout(() => setIsRefreshing(false), 450);
   };
 
   const handleCityChange = (value: string) => {
-    setCity(value);
+    setCity(value as City);
     setClub("Все клубы");
   };
 
@@ -360,18 +227,24 @@ export default function Home() {
         </div>
       </section>
 
-      <section className={styles.schedule} aria-label="Расписание тренировок">
+      <section
+        className={styles.schedule}
+        aria-label="Расписание тренировок"
+        aria-busy={isLoading}
+      >
         <div className={styles.scheduleTop}>
           <div>
             <p className={styles.sectionKicker}>Расписание</p>
             <h2>Выберите дату</h2>
           </div>
-          <p className={styles.weekLabel}>27 июля — 2 августа</p>
+          <p className={styles.weekLabel}>{formatScheduleRange(days)}</p>
         </div>
 
         <div className={styles.dateScroller}>
           {days.map((day) => {
             const selected = selectedDay === day.id;
+            const count = dayCounts.get(day.id) ?? 0;
+
             return (
               <button
                 key={day.id}
@@ -386,12 +259,7 @@ export default function Home() {
                 <span className={styles.month}>{day.month}</span>
                 <span className={styles.dayNumber}>{day.day}</span>
                 <span className={styles.sessionCount}>
-                  {day.count}{" "}
-                  {day.count === 1
-                    ? "слот"
-                    : day.count < 5
-                      ? "слота"
-                      : "слотов"}
+                  {formatSlotCount(count)}
                 </span>
               </button>
             );
@@ -437,9 +305,10 @@ export default function Home() {
               isRefreshing ? styles.resetActive : ""
             }`}
             type="button"
-            onClick={refreshSchedule}
+            onClick={() => void refreshSchedule()}
             aria-label="Обновить расписание"
             title="Обновить расписание"
+            disabled={isLoading || isRefreshing}
           >
             ↻
           </button>
@@ -448,18 +317,41 @@ export default function Home() {
         <div className={styles.resultsHeading}>
           <p className={styles.selectedDate}>{formatFullDate(selectedDay)}</p>
           <p className={styles.resultCount} aria-live="polite">
-            {visibleTrainings.length}{" "}
-            {visibleTrainings.length === 1 ? "тренировка" : "тренировки"}
+            {formatTrainingCount(visibleTrainings.length)}
           </p>
         </div>
 
-        {visibleTrainings.length > 0 ? (
+        {isLoading ? (
+          <div className={styles.statusState} role="status">
+            <span className={styles.loader} aria-hidden="true" />
+            <div>
+              <h3>Загружаем расписание</h3>
+              <p>Получаем актуальные слоты тренировок.</p>
+            </div>
+          </div>
+        ) : error ? (
+          <div className={styles.statusState} role="alert">
+            <p className={styles.statusMark}>!</p>
+            <div>
+              <h3>Расписание временно недоступно</h3>
+              <p>{error}</p>
+            </div>
+            <button
+              type="button"
+              onClick={() => void loadTrainings(undefined, true)}
+            >
+              Повторить
+            </button>
+          </div>
+        ) : visibleTrainings.length > 0 ? (
           <div className={styles.cards}>
             {visibleTrainings.map((training) => (
               <article className={styles.trainingCard} key={training.id}>
                 <div className={styles.timeBlock}>
                   <p className={styles.time}>{training.time}</p>
-                  <p className={styles.duration}>{training.duration}</p>
+                  <p className={styles.duration}>
+                    {training.durationMinutes} мин
+                  </p>
                 </div>
                 <div className={styles.trainingMain}>
                   <div className={styles.badges}>
@@ -576,7 +468,7 @@ export default function Home() {
             </button>
             <p className={styles.modalKicker}>Первая пробная</p>
             <h2 id="training-title">
-              {selectedTraining.time} · {selectedTraining.duration}
+              {selectedTraining.time} · {selectedTraining.durationMinutes} мин
             </h2>
             <p className={styles.modalLocation}>{selectedTraining.club}</p>
             <dl className={styles.modalDetails}>
@@ -596,7 +488,10 @@ export default function Home() {
               </div>
               <div>
                 <dt>Места</dt>
-                <dd>Осталось {selectedTraining.spots} из 4</dd>
+                <dd>
+                  Осталось {selectedTraining.spots} из{" "}
+                  {selectedTraining.capacity}
+                </dd>
               </div>
             </dl>
             <div className={styles.modalNote}>
