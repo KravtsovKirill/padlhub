@@ -267,6 +267,7 @@ export default function Home() {
   const [city, setCity] = useState("Москва");
   const [club, setClub] = useState("Все клубы");
   const [level, setLevel] = useState("Все уровни");
+  const [isRefreshing, setIsRefreshing] = useState(false);
   const [selectedTraining, setSelectedTraining] = useState<Training | null>(
     null,
   );
@@ -300,6 +301,15 @@ export default function Home() {
     setLevel("Все уровни");
   };
 
+  const refreshSchedule = () => {
+    setSelectedDay(days[0].id);
+    setCity("Москва");
+    setClub("Все клубы");
+    setLevel("Все уровни");
+    setIsRefreshing(true);
+    window.setTimeout(() => setIsRefreshing(false), 450);
+  };
+
   const handleCityChange = (value: string) => {
     setCity(value);
     setClub("Все клубы");
@@ -308,22 +318,27 @@ export default function Home() {
   return (
     <main className={styles.page}>
       <header className={styles.topbar}>
-        <button
+        <a
           className={styles.back}
-          type="button"
-          onClick={() => window.history.back()}
+          href="https://padlhub.ru/group_and_game"
           aria-label="Вернуться назад"
         >
           <span aria-hidden="true">←</span>
           <span>Назад</span>
-        </button>
+        </a>
         <div className={styles.brand} aria-label="Падл хаб">
-          <span className={styles.brandBall} aria-hidden="true">
-            ••
-          </span>
-          <span>ПАДЛ хАБ</span>
+          <span>ПАДЛ</span>
+          <span className={styles.brandAccent}>хАБ</span>
         </div>
-        <button className={styles.help} type="button">
+        <button
+          className={styles.help}
+          type="button"
+          onClick={() =>
+            document
+              .getElementById("how-it-works")
+              ?.scrollIntoView({ behavior: "smooth", block: "start" })
+          }
+        >
           Как всё пройдёт?
         </button>
       </header>
@@ -426,11 +441,13 @@ export default function Home() {
             </select>
           </label>
           <button
-            className={styles.reset}
+            className={`${styles.reset} ${
+              isRefreshing ? styles.resetActive : ""
+            }`}
             type="button"
-            onClick={resetFilters}
-            aria-label="Сбросить фильтры"
-            title="Сбросить фильтры"
+            onClick={refreshSchedule}
+            aria-label="Обновить расписание"
+            title="Обновить расписание"
           >
             ↻
           </button>
@@ -505,7 +522,7 @@ export default function Home() {
         )}
       </section>
 
-      <section className={styles.firstTime}>
+      <section className={styles.firstTime} id="how-it-works">
         <div>
           <p className={styles.sectionKicker}>Можно не волноваться</p>
           <h2>Если вы впервые держите ракетку — вы по адресу.</h2>
@@ -594,9 +611,6 @@ export default function Home() {
               Ракетка и мячи включены. Приходите в спортивной одежде и обуви с
               нескользящей подошвой.
             </div>
-            <p className={styles.prototypeNote}>
-              Демо-версия: запись и оплата не подключены.
-            </p>
           </section>
         </div>
       )}
