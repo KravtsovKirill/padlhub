@@ -32,5 +32,5 @@ test("renders the training schedule", async () => {
   assert.match(html, /Выберите дату/);
   assert.match(html, /Как всё пройдёт\?/);
   assert.match(html, /Обновить расписание/);
-  assert.match(html, /https:\/\/padlhub\.ru\/group_and_game/);
+  assert.doesNotMatch(html, />Назад</);
 });

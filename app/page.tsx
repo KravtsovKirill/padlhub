@@ -318,14 +318,6 @@ export default function Home() {
   return (
     <main className={styles.page}>
       <header className={styles.topbar}>
-        <a
-          className={styles.back}
-          href="https://padlhub.ru/group_and_game"
-          aria-label="Вернуться назад"
-        >
-          <span aria-hidden="true">←</span>
-          <span>Назад</span>
-        </a>
         <div className={styles.brand} aria-label="Падл хаб">
           <span>ПАДЛ</span>
           <span className={styles.brandAccent}>хАБ</span>
