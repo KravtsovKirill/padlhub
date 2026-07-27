@@ -313,11 +313,9 @@ export default function App() {
             <svg
               className={styles.refreshIcon}
               viewBox="0 0 24 24"
-              fill="none"
               aria-hidden="true"
             >
-              <path d="M20 11a8 8 0 1 0 2 5.4" />
-              <path d="M20 4v7h-7" />
+              <path d="M17.65 6.35A7.94 7.94 0 0 0 12 4c-4.42 0-8 3.58-8 8s3.58 8 8 8c3.73 0 6.84-2.55 7.73-6h-2.08A6.01 6.01 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35Z" />
             </svg>
           </button>
         </div>
